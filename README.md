@@ -1,102 +1,46 @@
-<p align="center">
-  <img src="assets/header.svg" width="100%" alt="Gary Flores — Systems Engineer, futuro Cloud Architect">
-</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="GARY. Systems Engineer. Sothis, PLM, Barcelona"></picture>
 
-<p align="center">
-  <a href="https://ryancloudops.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img src="assets/btn-portfolio-light.svg" height="44" alt="Ver portfolio"></picture></a>
-  &nbsp;
-  <a href="https://ryancloudops.github.io/cv-gary-flores.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-cv-dark.svg"><img src="assets/btn-cv-light.svg" height="44" alt="Descargar CV"></picture></a>
-  &nbsp;
-  <a href="https://www.linkedin.com/in/gary-bryan-flores-pe%C3%B1afiel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" height="44" alt="LinkedIn"></picture></a>
-  &nbsp;
-  <a href="mailto:pflores.gary@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" height="44" alt="Email"></picture></a>
-</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/quote-dark.svg"><img src="assets/quote-light.svg" width="100%" alt="Mantengo en pie los sistemas de los que dependen equipos de ingeniería. Fiabilidad primero, en servidores y en la nube."></picture>
 
-<br>
-
-## Hola, soy Gary.
-
-<table>
-<tr>
-<td width="360" valign="top"><img src="assets/card.svg" width="360" alt="Tarjeta ID de Gary Flores: Systems Engineer en Sothis (PLM), Barcelona"></td>
-<td valign="middle">
-
-**Systems Engineer** en **Sothis** (PLM, Barcelona). Opero plataformas **Siemens Teamcenter y Tecnomatix** sobre Windows Server, Active Directory, Tomcat y SQL Server. Ahora llevo esa base a **Azure, AWS y DevOps**, rumbo a **Cloud Architect**.
-
-> *Mantengo en pie los sistemas de los que dependen equipos de ingeniería. Ahora llevo esa misma fiabilidad a la nube.*
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/editor-dark.svg"><img src="assets/editor-light.svg" width="100%" alt="gary.json: Systems Engineer en Sothis (PLM, Barcelona). Siemens Teamcenter y Tecnomatix sobre Windows Server, Active Directory, Tomcat y SQL Server. Especialización en Azure, AWS y DevOps"></picture>
 
 <details>
-<summary>EN</summary>
+<summary>En texto · Read in English</summary>
+<br>
 
-Systems Engineer at Sothis (PLM, Barcelona). I run Siemens Teamcenter and Tecnomatix on Windows Server, Active Directory, Tomcat and SQL Server, and I'm taking that foundation to Azure, AWS and DevOps, aiming for Cloud Architect.
+**Systems Engineer** en **Sothis** (PLM, Barcelona). Opero plataformas **Siemens Teamcenter y Tecnomatix** sobre Windows Server, Active Directory, Tomcat y SQL Server, y me estoy especializando en **Azure, AWS y DevOps**.
 
-*I keep the systems that engineering teams depend on running. Now I'm bringing that same reliability to the cloud.*
+---
+
+I keep the systems that engineering teams depend on running. Reliability first, on servers and in the cloud.
+
+I'm a **Systems Engineer** at **Sothis** (PLM, Barcelona). I run **Siemens Teamcenter and Tecnomatix** on Windows Server, Active Directory, Tomcat and SQL Server, and I'm specialising in **Azure, AWS and DevOps**. Previously I was a software developer at Alten Spain and help desk technician at Clicc. I'm also studying for a degree in Computer Engineering at UOC.
 
 </details>
 
-</td>
-</tr>
-</table>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/experience-dark.svg"><img src="assets/experience-light.svg" width="100%" alt="Experiencia: Systems Engineer (PLM) en Sothis desde julio de 2023, desarrollador de software en Alten Spain (abril de 2022) y Technical Support Help Desk en Clicc (junio de 2021)"></picture>
 
-<p align="center">
-  <img src="assets/stats.svg" width="720" alt="Más de 3 años en producción, más de 20 tecnologías y 3 idiomas">
-</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/education-dark.svg"><img src="assets/education-light.svg" width="100%" alt="Estudios: Grado en Ingeniería Informática en la UOC (desde 2024), CFGS DAM (2021) y CFGS ASIR (2020)"></picture>
 
-<p align="center">
-  <img src="assets/terminal.svg" width="720" alt="Terminal: $ whoami → gary · systems engineer -> cloud architect. $ kubectl get pods -n career → systems-engineer 1/1 Running · cloud-engineer 0/1 ContainerCreating · cloud-architect 0/1 Pending">
-</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" width="100%" alt="Sistemas: Teamcenter, Tecnomatix, Windows Server, Linux, SQL Server, Tomcat, Apache. Desarrollo: Python, Java, .NET, Bash, Git, Azure DevOps, Docker. Cloud y DevOps: Azure, AWS, Google Cloud, Terraform, Kubernetes, GitHub Actions, Grafana"></picture>
 
-<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/monitor-dark.svg"><img src="assets/monitor-light.svg" width="100%" alt="Simulación de un monitor de servicios: Tomcat cae, se reinicia y los 5 servicios quedan en pie"></picture>
 
-## Skills
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/streak-dark.svg"><img src="assets/streak-light.svg" width="100%" alt="Calendario de contribuciones de los últimos seis meses"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects-dark.svg"><img src="assets/projects-light.svg" width="100%" alt="Proyectos"></picture>
+<a href="https://github.com/RyanCloudOps/PriceHunt"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-pricehunt-dark.svg"><img src="assets/project-pricehunt-light.svg" width="49%" alt="PriceHunt: rastreador de ofertas con historial de precios"></picture></a>
+<a href="https://github.com/RyanCloudOps/calculadora-cidr"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-cidr-dark.svg"><img src="assets/project-cidr-light.svg" width="49%" alt="calculadora-cidr: subredes CIDR para Azure"></picture></a>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/periodic-dark.svg">
-    <img src="assets/periodic-light.svg" width="100%" alt="Tabla periódica de skills. En uso: Azure DevOps, Git, GitHub, VS Code, Windows Server, Active Directory, Linux, VMware, Microsoft 365, Teamcenter, Tecnomatix, Apache Tomcat, Apache HTTP, Python, Java, .NET, Bash, SimTalk, Bootstrap, SQL Server, Oracle. En entrenamiento: Azure, AWS, Google Cloud, Terraform, Docker, Kubernetes, GitHub Actions, Grafana.">
-  </picture>
-</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/certs-head-dark.svg"><img src="assets/certs-head-light.svg" width="100%" alt="Certificaciones"></picture>
+<a href="https://www.credly.com/badges/e820fe4e-1678-4469-ba6a-d3145d6b248a"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cert-manager-dark.svg"><img src="assets/cert-manager-light.svg" width="24%" alt="Siemens Technical Support Manager 2025: ver credencial"></picture></a>
+<a href="https://www.credly.com/badges/acec9b91-aff0-41f0-97b8-ab1fb9fce99a"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cert-professional-dark.svg"><img src="assets/cert-professional-light.svg" width="24%" alt="Siemens Technical Support Professional 2025: ver credencial"></picture></a>
+<a href="https://www.credly.com/badges/6833fa38-b4d9-4ac5-9f2d-58913da36b64"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cert-associate25-dark.svg"><img src="assets/cert-associate25-light.svg" width="24%" alt="Siemens Technical Support Associate 2025: ver credencial"></picture></a>
+<a href="https://www.credly.com/badges/d4296acc-4c80-449f-8fa2-88148df23f3c"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cert-associate24-dark.svg"><img src="assets/cert-associate24-light.svg" width="24%" alt="Siemens Technical Support Associate 2024: ver credencial"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/certs-dark.svg"><img src="assets/certs-light.svg" width="100%" alt="Virtualización VMware (Nunsys), Copias de seguridad y DevOps esencial (LinkedIn Learning) y Servidor web Apache 2.4 (OpenWebinars)"></picture>
 
-**Nube:** Azure como principal · AWS en formación · GCP en la ruta.
-
-<br>
-
-## Experiencia
-
-<p align="center">
-  <img src="assets/gitgraph.svg" width="820" alt="Historial en forma de ramas de git. v1.0 Clicc, Technical Support Help Desk (jun – nov 2021): Microsoft 365, Active Directory, Windows y Linux. v2.0 Alten Spain, desarrollador de software (abr 2022 – abr 2023): SQL Server, Report Builder, .NET, Bootstrap, Git. v3.0 Sothis, Systems Engineer en PLM (jul 2023 – hoy): Teamcenter, Tecnomatix, Azure DevOps, Tomcat, SQL Server, Windows Server y Active Directory. Formación: CFGS ASIR 2020–2022 y CFGS DAM 2021–2023 en el Institut Joan d'Àustria; Grado en Ingeniería Informática en la UOC, 2024 – en curso.">
-</p>
-
-<br>
-
-## Certificaciones y objetivos
-
-<p align="center">
-  <img src="assets/certs.svg" width="820" alt="Certificaciones, 5 de 8. Hechas: Technical Support Associate, Technical Support Manager, Experto en Virtualización VMware, Servidor Web Apache 2.4, Planificación de copias de seguridad. Próximas: AWS Cloud Practitioner, Azure AZ-104, HashiCorp Terraform Associate.">
-</p>
-
-## Roadmap
-
-<p align="center">
-  <img src="assets/roadmap.svg" width="820" alt="Roadmap en cuatro niveles. 01 Fundamentos (Linux, redes, Windows Server, AD, virtualización, Git): completado. 02 Nube e IaC (AWS y Azure, Docker, Terraform, CI/CD): en curso. 03 Plataforma y operación (Kubernetes, Helm, observabilidad, costes, alta disponibilidad): siguiente. 04 Cloud Architect (landing zones, redes híbridas, Well-Architected): objetivo.">
-</p>
-
-<br>
-
-## Contacto
-
-<p align="center">
-  <img src="assets/contact-terminal.svg" width="720" alt="Terminal: ./contact.sh — ¿Buscas a alguien para tu equipo de sistemas o cloud? Escríbeme y lo hablamos.">
-</p>
-
-<p align="center">
-  <a href="https://ryancloudops.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img src="assets/btn-portfolio-light.svg" height="44" alt="Ver portfolio"></picture></a>
-  &nbsp;
-  <a href="https://ryancloudops.github.io/cv-gary-flores.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-cv-dark.svg"><img src="assets/btn-cv-light.svg" height="44" alt="Descargar CV"></picture></a>
-  &nbsp;
-  <a href="https://www.linkedin.com/in/gary-bryan-flores-pe%C3%B1afiel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" height="44" alt="LinkedIn"></picture></a>
-  &nbsp;
-  <a href="mailto:pflores.gary@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" height="44" alt="Email"></picture></a>
-</p>
-
-<p align="center"><sub>© RyanCloudOps</sub></p>
+<a href="https://ryancloudops.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/domain-dark.svg"><img src="assets/domain-light.svg" width="100%" alt="Portfolio: ryancloudops.github.io"></picture></a>
+<a href="https://ryancloudops.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-portfolio-dark.svg"><img src="assets/link-portfolio-light.svg" width="24%" alt="Portfolio"></picture></a>
+<a href="https://ryancloudops.github.io/cv-gary-flores.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-cv-dark.svg"><img src="assets/link-cv-light.svg" width="24%" alt="CV en PDF"></picture></a>
+<a href="https://www.linkedin.com/in/gary-bryan-flores-pe%C3%B1afiel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" width="24%" alt="LinkedIn"></picture></a>
+<a href="mailto:pflores.gary@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img src="assets/link-email-light.svg" width="24%" alt="Email"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/pull-dark.svg"><img src="assets/pull-light.svg" width="100%" alt="Pull request: siguiente proyecto, checks superados y fusionado en main"></picture>
