@@ -7,7 +7,6 @@ import base64, colorsys, json, math, random, re, sys
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
-from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "assets"
@@ -72,6 +71,7 @@ def save(name, theme, w, h, label, body):
 FONT = {"G": "01110 10001 10000 10111 10001 10001 01110", "A": "01110 10001 10001 11111 10001 10001 10001", "R": "11110 10001 10001 11110 10100 10010 10001", "Y": "10001 10001 01010 00100 00100 00100 00100"}
 
 def portrait(n=50):
+    from PIL import Image, ImageDraw  # solo aquí: la Action no necesita Pillow
     im = Image.open(HERE / "portrait.webp").convert("RGB")
     for p in [(0, 0), (im.width - 1, 0)]: ImageDraw.floodfill(im, p, (255, 0, 255), thresh=40)
     im = im.crop((160, 20, 565, 520)); st = im.width / n; rows = int(im.height / st); px = im.load(); G = {}
