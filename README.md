@@ -4,19 +4,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/editor-dark.svg"><img src="assets/editor-light.svg" width="100%" alt="gary.json: Systems Engineer en Sothis (PLM, Barcelona). Siemens Teamcenter y Tecnomatix sobre Windows Server, Active Directory, Tomcat y SQL Server. Especialización en Azure, AWS y DevOps"></picture>
 
-<details>
-<summary>En texto · Read in English</summary>
-<br>
-
-**Systems Engineer** en **Sothis** (PLM, Barcelona). Opero plataformas **Siemens Teamcenter y Tecnomatix** sobre Windows Server, Active Directory, Tomcat y SQL Server, y me estoy especializando en **Azure, AWS y DevOps**.
-
----
-
-I keep the systems that engineering teams depend on running. Reliability first, on servers and in the cloud.
-
-I'm a **Systems Engineer** at **Sothis** (PLM, Barcelona). I run **Siemens Teamcenter and Tecnomatix** on Windows Server, Active Directory, Tomcat and SQL Server, and I'm specialising in **Azure, AWS and DevOps**. Previously I was a software developer at Alten Spain and help desk technician at Clicc. I'm also studying for a degree in Computer Engineering at UOC.
-
-</details>
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/duo-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/duo-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/duo-dark.svg"><img src="assets/duo-light.svg" width="100%" alt="Español: Systems Engineer en Sothis (PLM, Barcelona). Opero plataformas Siemens Teamcenter y Tecnomatix sobre Windows Server, Active Directory, Tomcat y SQL Server, y me estoy especializando en Azure, AWS y DevOps. Antes trabajé en desarrollo de software en Alten Spain y en help desk en Clicc. También estudio el Grado en Ingeniería Informática en la UOC. English: Systems Engineer at Sothis (PLM, Barcelona). I run Siemens Teamcenter and Tecnomatix on Windows Server, Active Directory, Tomcat and SQL Server, and I'm specialising in Azure, AWS and DevOps. Previously I worked in software development at Alten Spain and on the help desk at Clicc. I'm also studying for a degree in Computer Engineering at UOC."></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/experience-dark.svg"><img src="assets/experience-light.svg" width="100%" alt="Experiencia: Systems Engineer (PLM) en Sothis desde julio de 2023, desarrollador de software en Alten Spain (abril de 2022) y Technical Support Help Desk en Clicc (junio de 2021)"></picture>
 

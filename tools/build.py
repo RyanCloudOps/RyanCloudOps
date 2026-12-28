@@ -206,14 +206,14 @@ UI = {"dark": dict(green="#3fb950", red="#f85149", violet="#a371f7", glow=.16), 
 
 class Scene:
     """Animaciones con tiempos propios en segundos. El estado sin animar es siempre el final (prefers-reduced-motion)."""
-    def __init__(self): self.css = []
+    def __init__(self, loop=LOOP): self.css, self.loop = [], loop
     def kf(self, pts, extra="linear"):
-        n = f"k{len(self.css)}"; self.css.append(f"@keyframes {n}{{" + "".join(f"{min(t / LOOP, 1) * 100:.2f}%{{{s}}}" for t, s in pts) + "}")
-        return f"animation:{n} {LOOP}s {extra} infinite"
+        n = f"k{len(self.css)}"; self.css.append(f"@keyframes {n}{{" + "".join(f"{min(t / self.loop, 1) * 100:.2f}%{{{s}}}" for t, s in pts) + "}")
+        return f"animation:{n} {self.loop}s {extra} infinite"
     def show(self, t0, t1=None, fade=.2):
         pts = [(0, "opacity:0"), (t0, "opacity:0"), (t0 + fade, "opacity:1")]
-        if t1: return ' opacity="0" style="' + self.kf(pts + [(t1, "opacity:1"), (t1 + fade, "opacity:0"), (LOOP, "opacity:0")]) + '"'
-        return ' style="' + self.kf(pts + [(LOOP, "opacity:1")]) + '"'
+        if t1: return ' opacity="0" style="' + self.kf(pts + [(t1, "opacity:1"), (t1 + fade, "opacity:0"), (self.loop, "opacity:0")]) + '"'
+        return ' style="' + self.kf(pts + [(self.loop, "opacity:1")]) + '"'
     def rise(self, x, y, w, h, t0, inner):
         """El texto sube desde detrás de una máscara."""
         a = self.kf([(0, f"transform:translateY({h}px)"), (t0, f"transform:translateY({h}px);animation-timing-function:cubic-bezier(.16,1,.3,1)"), (t0 + .8, "transform:none"), (LOOP, "transform:none")])
@@ -303,6 +303,68 @@ def monitor(theme, T):
     b.append(f'<g{S.show(at(down) + .3)}>{text(22, 268, "Tomcat no responde", U["red"], 14, 600)}</g><g{S.show(at(fix))}>{text(184, 268, "→ reinicio del servicio", amber, 14, 600)}</g><g{S.show(at(up))}>{text(392, 268, "→ recuperado", U["green"], 14, 600)}</g>')
     b.append(S.rise(598, 248, 222, 30, at(N) + .1, text(220, 20, "5/5 servicios en pie", T["fg"], 16, 700, "end")))
     save("monitor", theme, W, H, "Simulación de monitor de servicios: " + ", ".join(SERVICES) + ". Tomcat cae, se reinicia y los 5 servicios quedan en pie", window(W, H, T, theme, "monitor", "simulación") + S.wrap("".join(b)))
+
+# ---------------------------------------------------------------- presentación en español e inglés, a la vez
+ABOUT = {"es": ("Español", "sobre-mi.md", ["**Systems Engineer** en **Sothis** (PLM, Barcelona). Opero plataformas **Siemens Teamcenter y Tecnomatix** sobre Windows Server, Active Directory, Tomcat y SQL Server, y me estoy especializando en **Azure, AWS y DevOps**.",
+                "Antes trabajé en desarrollo de software en **Alten Spain** y en help desk en **Clicc**. También estudio el Grado en Ingeniería Informática en la **UOC**."]),
+         "en": ("English", "about-me.md", ["**Systems Engineer** at **Sothis** (PLM, Barcelona). I run **Siemens Teamcenter and Tecnomatix** on Windows Server, Active Directory, Tomcat and SQL Server, and I'm specialising in **Azure, AWS and DevOps**.",
+                "Previously I worked in software development at **Alten Spain** and on the help desk at **Clicc**. I'm also studying for a degree in Computer Engineering at **UOC**."])}
+
+def wrap_bold(s, n):
+    """Parte un texto con **negrita** en líneas de n letras: [(columna, palabra, negrita)]."""
+    out, x, bold = [[]], 0, False
+    for m in re.finditer(r"\*\*|( +)|((?:(?!\*\*)[^ ])+)", s):
+        if m[0] == "**": bold = not bold
+        elif m[1]: x += len(m[1])
+        else:
+            if x + len(m[2]) > n and out[-1] and s[:m.start()].rstrip("*").endswith(" "): out.append([]); x = 0
+            out[-1].append((x, m[2], bold)); x += len(m[2])
+    return out
+
+def marks(S, line, x, y, adv, t, color):
+    """Bloques de color que se extienden bajo las palabras clave seguidas."""
+    out, i = [], 0
+    while i < len(line):
+        j = i
+        if line[i][2]:
+            while j + 1 < len(line) and line[j + 1][2]: j += 1
+            a, z = line[i][0], line[j][0] + len(line[j][1])
+            k = S.kf([(0, "transform:scaleX(0)"), (t, "transform:scaleX(0);animation-timing-function:cubic-bezier(.16,1,.3,1)"), (t + .6, "transform:none"), (S.loop, "transform:none")])
+            out.append(f'<rect x="{x + a * adv - 3:.1f}" y="{y - 13}" width="{(z - a) * adv + 6:.1f}" height="19" rx="4" fill="{color}" style="transform-box:fill-box;transform-origin:left;{k}"/>')
+        i = j + 1
+    return "".join(out)
+
+def duo(theme, T, mobile=False):
+    """Escritorio: dos columnas. Móvil: un idioma encima del otro, con la letra más grande."""
+    U, S, dark = UI[theme], Scene(30), theme == "dark"; v, g = U["violet"], U["green"]
+    W, CW, adv, size, Q, n = (420, 416, 8.7, 14.5, 26, 44) if mobile else (840, 417, 8, 13.4, 25, 48)
+    L = [[l for i, p in enumerate(ABOUT[k][2]) for l in ([[]] if i else []) + wrap_bold(p, n)] for k in ("es", "en")]; rows = max(map(len, L))
+    hs = [len(l) * Q + 60 for l in L] if mobile else [rows * Q + 60] * 2; H = sum(hs) + 2 if mobile else hs[0]
+    cols = [(v, "#5b34a3" if dark else "#dccbfa", "#ffffff" if dark else "#3b1a78"), (g, "#1f6f3a" if dark else "#aceebb", "#ffffff" if dark else "#0b3d1c")]
+    top, b, last = "", [], .5 + rows * .3 + .9
+    for k, lang in enumerate(("es", "en")):
+        name, file, _ = ABOUT[lang]; c, strong, ink = cols[k]; x0, y0 = (2, k * (hs[0] + 2)) if mobile else (2 + k * 419, 0)
+        top += f'<rect x="{x0}" y="{y0 + 2}" width="{CW}" height="38" fill="{c}" opacity=".17"/><rect x="{x0}" y="{y0 + 40}" width="{CW}" height="{hs[k] - 42}" fill="{c}" opacity=".07"/><path{an("b", k * .5)} fill="{c}" d="{sq(x0 + 18, y0 + 15, 12)}"/>' + text(x0 + 38, y0 + 26, name, T["fg"], 15, 700) + text(x0 + CW - 17, y0 + 26, file, c, 13, 600, "end")
+        for r, line in enumerate(L[k]):
+            y, t, off = y0 + 64 + r * Q, .5 + r * .3 + k * .15, f"transform:translateX({70 if k else -70}px)"
+            a = S.kf([(0, "opacity:0;" + off), (t, f"opacity:0;{off};animation-timing-function:cubic-bezier(.16,1,.3,1)"), (t + .7, "opacity:1;transform:none"), (S.loop, "opacity:1;transform:none")])
+            if line: b.append(f'<g style="{a}">{marks(S, line, x0 + 18, y, adv, last + r * .16, strong)}' + "".join(mono(x0 + 18 + x * adv, y, w, ink if bold else T["fg"], size, adv, 700 if bold else 400) for x, w, bold in line) + "</g>")
+    # cuadrados que cruzan de un idioma al otro, en los dos sentidos
+    for r in range(12 if mobile else rows):
+        for k in range(8 if not mobile else 5):
+            go = 1 if (r + k) % 2 else -1; t = .7 + r * .3 + k * .05
+            x, y, mv = (20 + r * 33 + k * 6, hs[0] - go * (40 + k * 9), f"translateY({go * 150}px)") if mobile else (419 - go * (60 + k * 9), 52 + r * Q + (k % 3) * 3, f"translateX({go * 210}px)")
+            a = S.kf([(0, "opacity:0;transform:none"), (t, "opacity:0;transform:none"), (t + .1, "opacity:1;transform:none;animation-timing-function:cubic-bezier(.3,0,.3,1)"), (t + .8, f"opacity:0;transform:{mv}"), (S.loop, f"opacity:0;transform:{mv}")])
+            b.append(f'<path fill="{v if go > 0 else g}" opacity="0" style="{a}" d="{sq(x, y, 9)}"/>')
+    # divisor que late y dos luces que recorren el borde
+    pos = [(8 + k * 14, hs[0] - 3.5) for k in range(29)] if mobile else [(415.5, 46 + k * 14) for k in range((H - 52) // 14)]
+    pulse = "".join(f'<path fill="{v if k % 2 else g}" style="animation:pu 3.2s ease-in-out {-k * .2:.1f}s infinite" d="{sq(x, y, 9)}"/>' for k, (x, y) in enumerate(pos))
+    edge = "".join(f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="10" fill="none" stroke="{c}" stroke-opacity="{op}" stroke-width="2.2" stroke-linecap="round" pathLength="100" stroke-dasharray="{d} {100-d}" stroke-dashoffset="{d-20}" style="animation:e{d} 9s linear {-k * 4.5}s infinite"/>' for k, c in enumerate((v, g)) for d, op in ((20, .35), (9, 1)))
+    css = "@keyframes pu{0%,100%{opacity:.12}50%{opacity:1}}@keyframes e20{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}@keyframes e9{from{stroke-dashoffset:-11}to{stroke-dashoffset:-111}}"
+    fade = S.kf([(0, "opacity:1"), (S.loop - .7, "opacity:1"), (S.loop - .2, "opacity:0"), (S.loop, "opacity:0")])
+    line = "" if mobile else f'<path fill="{T["line"]}" d="M419 2h2v{H-4}h-2z"/>'
+    save("duo-mobile" if mobile else "duo", theme, W, H, " ".join(f"{a}: {' '.join(p)}" for a, _, p in ABOUT.values()).replace("**", ""),
+         panel(0, W, H, T) + f'<rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" rx="9" fill="{T["tile"]}"/><svg x="1.5" y="1.5" width="{W-3}" height="{H-3}" viewBox="1.5 1.5 {W-3} {H-3}">{top}{line}<g style="{fade}">{"".join(b)}</g>{pulse}</svg><style>{css}{"".join(S.css)}</style>{edge}')
 
 def domain(theme, T):
     U, S = UI[theme], Scene(); rnd = random.Random(9); W, H, adv, X, y = 840, 72, 11, 64, 43; old, new = "mi-portfolio-final-v3-2.vercel.app", "ryancloudops.github.io"
@@ -398,4 +460,4 @@ def pull(theme, T):
 if __name__ == "__main__":
     if len(sys.argv) > 2: OUT = Path(sys.argv[2])
     OUT.mkdir(parents=True, exist_ok=True); G = portrait()
-    for th, T in themes(sys.argv[1] if len(sys.argv) > 1 else DEFAULT).items(): hero(th, T, G); quote(th, T); stack(th, T); monitor(th, T); streak(th, T); cards(th, T); [editor(n, th, T) for n in FILES]; certs(th, T); links(th, T); domain(th, T); pull(th, T)
+    for th, T in themes(sys.argv[1] if len(sys.argv) > 1 else DEFAULT).items(): hero(th, T, G); quote(th, T); stack(th, T); monitor(th, T); streak(th, T); cards(th, T); [editor(n, th, T) for n in FILES]; duo(th, T); duo(th, T, True); certs(th, T); links(th, T); domain(th, T); pull(th, T)
