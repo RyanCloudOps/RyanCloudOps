@@ -126,22 +126,26 @@ def hero(theme, T, G):
     b += [text(X + Q, 262, "Systems Engineer", T["fg"], 24, 700, a=an("i", .6)), f'<g{an("i", 1)}><path fill="{T["acc"]}" d="{sq(X + Q, 284, 11)}"/>{text(X + Q + 20, 295, "Sothis · PLM · Barcelona", T["mut"], 16)}</g>']
     save("hero", theme, 840, 362, "GARY. Systems Engineer. Sothis, PLM, Barcelona", "".join(b))
 
-# ---------------------------------------------------------------- frase: cada letra nace de un cuadrado
-QUOTE = [("Mantengo en pie los sistemas de los que", 25, 700, "fg"), ("dependen equipos de ingeniería.", 25, 700, "fg"), ("Fiabilidad primero, en servidores y en la nube.", 17, 400, "mut")]
+# ---------------------------------------------------------------- frase: sobre un muro de contribuciones que late
+QUOTE = [("Mantengo en pie los sistemas de los que", 27, 700, "fg", 57), ("dependen equipos de ingeniería.", 27, 700, "fg", 95), ("Fiabilidad primero, en servidores y en la nube.", 17, 400, "sub", 131)]
 
 def quote(theme, T):
-    rnd = random.Random(7); green = SNAKE[theme]; b = [panel(0, 840, 164, T), glow("gq", 0, 840, 164, UI[theme]["green"], UI[theme]["glow"])]; it = []; y = 52; n = 0
-    it += [(green[j % 3 == 0], "p", .1 + j * .12, sq(24, 28 + j * 16, 12)) for j in range(7)]
-    for s, size, weight, col in QUOTE:
-        adv = size * .6
+    """Las letras (JetBrains Mono) van como trazos desde glyphs.json: GitHub no carga fuentes externas."""
+    F = json.loads((HERE / "glyphs.json").read_text(encoding="utf-8")); green = SNAKE[theme]; W, H, X, Q = 840, 164, 35, 19; wall = defaultdict(list)
+    for c in range(44):
+        for r in range(9): wall[(c * 7 + r * 13) % 50].append(sq(4 + c * Q, r * Q - 2, 16))
+    b = ["<style>@keyframes tw{0%,100%{opacity:.06}50%{opacity:.34}}</style>", f'<svg x="1.5" y="1.5" width="{W-3}" height="{H-3}" viewBox="1.5 1.5 {W-3} {H-3}">']
+    b += [f'<path fill="{green[0]}" opacity=".14" style="animation:tw 5s ease-in-out {-k / 10}s infinite" d="{"".join(d)}"/>' for k, d in sorted(wall.items())]
+    b.append(glow("gq", 0, W, H, UI[theme]["green"], UI[theme]["glow"]) + "</svg>"); defs = {}
+    for s, size, weight, col, y in QUOTE:
+        f = F[str(weight)]; k = size / f["em"]; adv = f["avance"] * k * .97; fill = T["fg"] if col == "fg" else {"dark": "#c9d1d9", "light": "#424a53"}[theme]; use = []
         for i, ch in enumerate(s):
-            if ch == " ": continue
-            d = .3 + n * .85 + i * .03 + rnd.random() * .25; x = 58 + i * adv; w = adv - 2
-            it.append((rnd.choice(T["ramp"][1:] + [green[0]]), "q", round(d, 1), sq(x, y - size * .36 - w / 2, w)))
-            b.append(text(round(x + w / 2, 1), y, ch, T[col], size, weight, "middle", an("i", d + .9)))
-        n += 1; end = 58 + len(s) * adv; last = y; y += 38 if n < 2 else 34
-    b.append(f'<path{an("b", 0)} fill="{green[1]}" d="{sq(end + 4, last - 12, 13)}"/>')
-    save("quote", theme, 840, 164, " ".join(q[0] for q in QUOTE), "".join(b) + paths(it))
+            if ch != " ": defs[weight, ch] = f["letras"][ch]; use.append(f'<use href="#g{weight}-{ord(ch)}" transform="translate({X + i * adv:.1f} {y}) scale({k:.5f} {-k:.5f})"/>')
+        halo = f'stroke="{T["bg"]}" stroke-opacity=".75" stroke-width="{5 / k:.0f}" stroke-linejoin="round"'
+        b.append(f'<g fill="{T["bg"]}" {halo}>{"".join(use)}</g><g fill="{fill}">{"".join(use)}</g>'); end = X + len(s) * adv; last = y
+    b.append(f'<path{an("b", 0)} fill="{green[1]}" d="{sq(end + 5, last - 13, 9, 15)}"/>')
+    d = "".join(f'<path id="g{w}-{ord(ch)}" d="{p}"/>' for (w, ch), p in defs.items())
+    save("quote", theme, W, H, " ".join(q[0] for q in QUOTE), panel(0, W, H, T) + f"<defs>{d}</defs>" + "".join(b) + f'<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="10" fill="none" stroke="{T["line"]}" stroke-width="1.5"/>')
 
 # ---------------------------------------------------------------- logos del stack
 STACK = [("TC", "Teamcenter"), ("TX", "Tecnomatix"), ("windows", "Win Server"), ("linux", "Linux"), ("sqlserver", "SQL Server"), ("tomcat", "Tomcat"), ("apache", "Apache"),
